@@ -81,6 +81,17 @@ echo
 git diff --shortstat upstream/main...main | sed 's/^/  /'
 echo
 
+# This script is a local helper: its header is written for you, not for her,
+# and it has no business in her repository. The branch is made from main, so
+# check main, which exists whether or not the branch does yet.
+if git diff --name-only "upstream/$BASE...main" | grep -qx open_pr.sh; then
+    echo "  NOTE: this branch carries open_pr.sh into her repository."
+    echo "        Point the branch at the commit before you added it, e.g."
+    echo "            git branch -f $BRANCH <commit>"
+    echo "            git push --force-with-lease origin $BRANCH"
+    echo
+fi
+
 if [ "$BEHIND" -gt 0 ]; then
     echo "  WARNING: she has moved on since you forked. Rebase before sending:"
     echo "      git rebase upstream/main"
@@ -148,7 +159,21 @@ PDF, built with `make draft` in the paper repository.
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 EOF
-)"
+)" || {
+    # The usual reason this fails: a pull request for this branch already
+    # exists. That is not a problem -- the push above has already added the
+    # new commits to it. GitHub allows only one open PR per branch pair.
+    EXISTING=$(gh pr list --repo "$UPSTREAM_REPO" --head "$BRANCH" \
+                 --json url,isDraft --jq '.[0] | "\(.url) draft=\(.isDraft)"')
+    echo
+    echo "No new pull request was created. One already exists, and your push"
+    echo "has just updated it:"
+    echo "    $EXISTING"
+    echo
+    echo "If it says draft=true, it is not in front of her yet. Mark it ready:"
+    echo "    gh pr ready --repo $UPSTREAM_REPO <number>"
+    exit 0
+}
 
 echo
 echo "Opened, and she is notified. The URL is above."
