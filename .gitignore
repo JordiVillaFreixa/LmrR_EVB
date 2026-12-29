@@ -32,5 +32,6 @@ __pycache__/
 # to a Zenodo/data deposit and ignore them here instead.
 
 
-# Local working notes for Claude Code
+# Local working notes and helpers -- not part of the project record.
 CLAUDE.md
+open_pr.sh

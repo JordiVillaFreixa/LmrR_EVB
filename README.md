@@ -67,11 +67,6 @@ env/           Environment specifications (conda / venv / Docker)
 
 Every directory has its own `README.md`.
 
-`open_pr.sh` at the root opens a pull request from this fork to Nayanika's
-repository (`ND7996/LmrR_EVB`), which is the only route here — you have read
-access on hers, not push. Read its header before running it: it says what the
-pull request would contain and why the deletion count is so large.
-
 This repository holds the **work and calculations**, including all PDF
 literature. The manuscript repository holds only LaTeX sources and a single
 `references.bib`; it carries no PDFs of papers.
