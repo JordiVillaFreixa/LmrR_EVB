@@ -45,8 +45,9 @@
 #      and a force-push, which is hers to agree to, not something a PR can do.
 #      Raise it as a question in the PR, which is what the body does.
 #
-#   3. The PR is opened as a draft. Turn it into a normal PR from the GitHub
-#      page when you want her to review it, or drop --draft below.
+#   3. The PR goes out ready for review, not as a draft: opening it notifies
+#      her straight away. The confirmation prompt is the last point at which
+#      you can stop.
 #
 # ---------------------------------------------------------------------------
 
@@ -86,6 +87,8 @@ if [ "$BEHIND" -gt 0 ]; then
     echo
 fi
 
+echo "  This is not a draft: opening it notifies her for review straight away."
+echo
 read -r -p "Open it? [y/N] " reply
 [ "$reply" = "y" ] || { echo "Nothing done."; exit 0; }
 
@@ -100,7 +103,6 @@ gh pr create \
   --repo "$UPSTREAM_REPO" \
   --base "$BASE" \
   --head "JordiVillaFreixa:$BRANCH" \
-  --draft \
   --title "Remove the committed environment, add the EVB campaign protocol" \
   --body "$(cat <<'EOF'
 **The deletion count is the committed conda environment, not your work.**
@@ -149,4 +151,4 @@ EOF
 )"
 
 echo
-echo "Done. It is a DRAFT: she is not notified for review until you mark it ready."
+echo "Opened, and she is notified. The URL is above."
