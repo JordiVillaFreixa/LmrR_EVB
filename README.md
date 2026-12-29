@@ -77,7 +77,7 @@ literature. The manuscript repository holds only LaTeX sources and a single
 |---|---|
 | `prep_structures/prep_mutants.py` | PyMOL scripted single-point mutagenesis from `6I8N` |
 | `structures/mutations/` | 18 solvated mutants (`.pdb`, `.top`, `.inp`, `.log`) |
-| `structures/mutations/solvation_summary.txt` | **Records that `A11L` and `A91E` were skipped — "incomplete sidechains"** — yet both appear in manuscript Table 1 |
+| `structures/mutations/solvation_summary.txt` | **Records that `A11L` and `A91E` were skipped — "incomplete sidechains"** (`A91E` is simulation numbering for experimental **A92E**) — yet both appear in manuscript Table 1 |
 | `parameters/` | Q libraries and parameters: `IMI`, `IND`, `PAF`, `HO2`, `PRD`, `LMRR`, `qoplsaa*` |
 | `input/fep/*.qmap` | Atom maps: `FC_concerted`, `FC_step1`, `FC_step2`, `HYD_step1` |
 | `input/fep/LMRR_WT{,2,3,4}.fep` | Four mutually inconsistent FEP files (see below) |

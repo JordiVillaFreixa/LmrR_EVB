@@ -184,7 +184,7 @@ def main():
           "no structure -- task EVB-2.")
     print("  - LmrR is a homodimer: confirm whether the substitution was made "
           "in one chain or both, and which pAF the EVB model treats as "
-          "catalytic (Shalva's 'two NH2 in the pocket' comment).")
+          "catalytic (the handwritten 'two NH2 in the pocket' note).")
 
 
 if __name__ == "__main__":
