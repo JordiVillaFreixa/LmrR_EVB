@@ -3,7 +3,7 @@
 Computational repository supporting the manuscript *"Relating Carbon–Carbon
 Bond Formation Barriers to Mutational Effects in an Artificial Iminium
 Enzyme"* (Das, Nguyen Trung, Villà-Freixa, Roelfes; target *ACS Catalysis*).
-The manuscript itself lives in a separate repository, locally `../Article_LmrR_Paper`.
+The manuscript itself lives in a separate repository, locally `../Article_LmrR`.
 
 **System.** LmrR\_V15pAF — the *Lactococcus lactis* multidrug resistance
 regulator with *para*-aminophenylalanine genetically encoded at position 15.
@@ -35,25 +35,37 @@ Three things are currently true and all three block publication:
    all. No version of the `.fep` file conserves charge (see below). Whatever
    was actually run to produce the barriers is not what is committed here.
 
-3. **The residue mapping is inconsistent across three files.** `dotplot.py`
-   maps experimental `L18A` to `ASN18A` — a leucine onto an asparagine. The
-   manuscript maps it to `LEU17A`. These give different barriers and different
-   correlations.
+3. ~~The residue mapping is inconsistent across three files.~~
+   **RESOLVED.** Derived from the coordinates: `LEU17A` = `L18A`,
+   `ASN18A` = `N19A`. `dotplot.py`'s mapping was wrong (a leucine onto an
+   asparagine); correcting it moves the headline correlation from −0.320 to
+   **−0.408**. See `campaign/MAPPING_FINDINGS.md`. Note that `dotplot.py`
+   itself has not been patched — read `campaign/mapping.csv`.
 
-Full detail and the fix order: [`TASKS_CALCULATIONS.md`](TASKS_CALCULATIONS.md).
+4. **Production sampling is ~2 ps per window** and the reactive region is
+   restrained during production. Both bias every barrier. See
+   `campaign/MD_SETTINGS.md`.
+
+Full detail and the fix order: [`campaign/README.md`](campaign/README.md).
+How to run and collect: [`campaign/README.md`](campaign/README.md), which also
+covers **which Q6 to build** and where the speedups actually are.
 
 ---
 
 ## Layout
 
 ```text
-concerted/     EVB production side — the mechanism actually used in the paper
-stepwise/      Earlier stepwise-mechanism variant (superseded, kept for reference)
-charges/       QM / DFT / RESP charge-derivation attempts  (see "QM status")
-QM/            Reaction-step PDB geometries + one VeloxChem SCF checkpoint
-references/    Literature PDFs and internal reports (see below)
+campaign/      ** START HERE ** — the numbered pipeline for producing and
+               collecting new results, with the recovered MD protocol
+concerted/     EVB production side — the mechanism the paper reports
+stepwise/      Earlier stepwise formulation (superseded, kept for the record)
+charges/       QM / DFT / RESP attempts — exploratory, not paper data
+QM/            Reaction-step geometries, their audit, and renders
+references/    Literature PDFs and internal reports
 env/           Environment specifications (conda / venv / Docker)
 ```
+
+Every directory has its own `README.md`.
 
 This repository holds the **work and calculations**, including all PDF
 literature. The manuscript repository holds only LaTeX sources and a single
@@ -142,10 +154,10 @@ manuscript repository can stay a clean LaTeX tree.
 |---|---|
 | `references/literature/` | Published papers: Leveson-Gower 2021 (*ACS Catal.*, the iminium Friedel–Crafts precedent) and its SI, Leveson-Gower 2022 (*ChemCatChem*), a JCTC methods paper, and the LmrR\_pAF note |
 | `references/internal/` | Project documents: the hydrazone-reaction report, `Mechanism_FC_alkylation.pdf`, `structure_details.pdf`, `P2_echem.pdf`, and QM / charge-preparation notes |
-| `references/internal/coauthor_comments/` | **Annotated drafts from M. Nguyen Trung** (`SI_comments_MNT.pdf`, `Das_report_comments_MNT.pdf`) plus the author review notes. These comments have not yet been folded into the manuscript — see `TASKS_TO_PUBLICATION.md`, step 7.7 |
+| `references/internal/coauthor_comments/` | **Annotated drafts from M. Nguyen Trung** (`SI_comments_MNT.pdf`, `Das_report_comments_MNT.pdf`) plus the author review notes. These comments have not yet been folded into the manuscript — see the working appendix of the article PDF |
 
 Bibliographic entries for the published papers belong in
-`../Article_LmrR_Paper/references.bib`; keep the two in step.
+`../Article_LmrR/references.bib`; keep the two in step.
 
 ### `env/`
 
@@ -153,7 +165,7 @@ Environment specifications — see [`env/README.md`](env/README.md). A 230 MB
 Linux conda environment was previously committed at `charges/.conda/`; it has
 been removed from the working tree and the index, and `.gitignore` now blocks
 `.conda/` and `.venv/`. **The blobs remain in git history** (`.git` is
-385 MB) — rewriting that history is a task in `TASKS_CALCULATIONS.md` and
+385 MB) — rewriting that history is a task in `campaign/README.md` and
 needs coordination with the repository owner before anyone force-pushes.
 
 ---
@@ -169,7 +181,7 @@ needs coordination with the repository owner before anyone force-pushes.
 7. **Map and analyse** — `q_mapper.py`, `q_analysefeps.py` → ΔG‡, ΔG₀
 
 Steps 1–6 are reproducible from this repository. **Step 7's output is not
-here**, and recovering it is the first task in `TASKS_CALCULATIONS.md`.
+here**, and recovering it is the first task in `campaign/README.md`.
 
 ## Provenance note
 

@@ -30,3 +30,7 @@ __pycache__/
 # Keep .top / .pdb / .fep / .qmap / .inp -- these are inputs, they are tracked.
 # .h5 QM checkpoints are currently tracked on purpose; if they grow, move them
 # to a Zenodo/data deposit and ignore them here instead.
+
+
+# Local working notes for Claude Code
+CLAUDE.md
